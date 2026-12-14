@@ -54,7 +54,7 @@ it('walks a high-risk breach through assessment, notifications and closing', fun
     Livewire::test(ViewBreach::class, ['record' => $breach->getKey()])
         ->assertActionHidden('close')
         ->callAction('assess', ['risk' => 'high', 'measures' => 'Passwords exposed.'])
-        ->assertHasNoActionErrors();
+        ->assertHasNoFormErrors();
 
     Livewire::test(ViewBreach::class, ['record' => $breach->getKey()])
         ->callAction('notifyAuthority', ['reference' => 'DPA-42', 'at' => now()->toDateTimeString(), 'phased' => true]);
